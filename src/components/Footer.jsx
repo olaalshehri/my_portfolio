@@ -1,7 +1,7 @@
 function Footer() {
   return (
     <>
-      <footer className="section-footer">
+      <footer id="footer" className="section-footer">
         <div className="container-footer">
           <div className="logo">
             <a href="#home" id="home" className="logo">

@@ -1,22 +1,24 @@
 function Navbar() {
   return (
     <>
-      <section className="navbar">
+      <section id="navbar" className="navbar">
         <div className="logo">
-          <a href="#home" id="home" className="logo">
+          <a href="#home" className="logo">
             ع
           </a>
         </div>
 
         <div className="navbar-links">
-          <a href="#home" id="home">الرئيسية</a>
-          <a href="#about" id="about">عنّي</a>
-          <a href="#skills" id="skills">التقنيات</a>
-          <a href="#projects" id="projects">أعمالي</a>
-          <a href="#contact" id="contact">تواصل معي</a>
+          <a href="#home">الرئيسية</a>
+          <a href="#about">عنّي</a>
+          <a href="#skills">التقنيات</a>
+          <a href="#projects">أعمالي</a>
+          <a href="#contact">تواصل معي</a>
         </div>
 
-        <button className="language-btn">EN</button>
+        <button className="language-btn" disabled>
+          EN (Coming Soon)
+        </button>
       </section>
     </>
   );

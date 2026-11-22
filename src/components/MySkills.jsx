@@ -15,9 +15,9 @@ import {
 
 function MySkills() {
   return (
-    <section className="skills">
+    <section id="skills" className="skills">
       <h2 className="section-title">التقنيات</h2>
-      <p className="skills-description">
+      <p className="skills-desc">
         التقنيات والأدوات التي أستخدمها لبناء مشاريعي.
       </p>
 
