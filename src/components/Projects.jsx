@@ -1,9 +1,8 @@
-import MahfelLogo from "../assets/images/M1.png";
-import RestaurantLogo from "../assets/images/R1.png";
-import PortfolioLogo from "../assets/images/B1.png";
-import FormjsLogo from "../assets/images/formJS.png";
+import { useState } from "react";
+import projects from "../data/Projects.js";
 
 function Projects() {
+  const [activeProject, setActiveProject] = useState(null);
   return (
     <section id="projects" className="projects">
       <div className="projects-container">
@@ -11,121 +10,105 @@ function Projects() {
         <p className="section-desc">بعض المشاريع التي اشتغلت عليها</p>
 
         <div className="projects-grid">
-          <div className="project-card">
-            <div className="project-image">
-              <img src={MahfelLogo} alt="Mahfel Logo" />
-            </div>
-
-            <div className="project-info">
-              <h3 className="project-title">Mahfel</h3>
-              <p className="project-summary">
-                فكرة محفل: منصة إلكترونية تجمع الفعاليات والمؤتمرات في مكان
-                واحد، وتمنح المستخدمين تجربة سهلة ومتكاملة، بدءًا من استكشاف
-                الفعاليات والتعرّف على تفاصيلها، وصولًا إلى حجز التذاكر
-                إلكترونيًا والحصول على رمز QR لتأكيد الحجز.
-              </p>
-
-              <div className="project-tech">
-                <span>React</span>
-                <span>CSS</span>
-                <span>PHP</span>
-                <span>MySQL</span>
+          {projects.map((project) => (
+            <div className="project-card" key={project.id}>
+              <div className="project-image">
+                <img src={project.image} alt={project.title} />
               </div>
-              <a
-                href="https://github.com/olaalshehri/mahfel"
-                className="btn-github"
-                target="_blank"
-                rel="noreferrer"
-              >
-                GitHub
-              </a>
-            </div>
-          </div>
 
-          <div className="project-card">
-            <div className="project-image">
-              <img src={RestaurantLogo} alt="Restaurant Logo" />
-            </div>
+              <div className="project-info">
+                <h3 className="project-title">{project.title}</h3>
 
-            <div className="project-info">
-              <h3 className="project-title">The Golden Spoon</h3>
-              <p className="project-summary">
-                مشروع تدريبي لتصميم وتطوير موقع إلكتروني لمطعم، يتيح للمستخدمين
-                استعراض قائمة الطعام وإضافة الأصناف إلى سلة التسوق، مع إمكانية
-                زيادة وتقليل الكميات، وحساب الإجمالي، ومراجعة الطلب وإكماله.
-              </p>
+                <p className="project-summary">{project.description}</p>
 
-              <div className="project-tech">
-                <span>React</span>
-                <span>JavaScript</span>
-                <span>CSS</span>
+                <div className="project-tech">
+                  {project.technologies.map((tech) => (
+                    <span key={tech}>{tech}</span>
+                  ))}
+                </div>
+
+                <button
+                  className="btn-project"
+                  onClick={() =>
+                    setActiveProject(
+                      activeProject === project.id ? null : project.id,
+                    )
+                  }
+                >
+                  {activeProject === project.id
+                    ? "إخفاء التفاصيل"
+                    : "عرض التفاصيل"}
+                </button>
               </div>
-              <a
-                href="https://github.com/olaalshehri/Restaurant-site"
-                className="btn-github"
-                target="_blank"
-                rel="noreferrer"
-              >
-                GitHub
-              </a>
             </div>
-          </div>
-
-          <div className="project-card">
-            <div className="project-image">
-              <img src={PortfolioLogo} alt="Portfolio Logo" />
-            </div>
-
-            <div className="project-info">
-              <h3 className="project-title">Bio Profile</h3>
-              <p className="project-summary">
-                مشروع تدريبي لتصميم موقع شخصي يعرض نبذة تعريفية ومهاراتي وأعمالي
-                باستخدام HTML وCSS.
-              </p>
-
-              <div className="project-tech">
-                <span>HTML</span>
-                <span>CSS</span>
-              </div>
-              <a
-                href="https://github.com/olaalshehri/Bio-profile"
-                className="btn-github"
-                target="_blank"
-                rel="noreferrer"
-              >
-                GitHub
-              </a>
-            </div>
-          </div>
-          <div className="project-card">
-            <div className="project-image">
-              <img src={FormjsLogo} alt="FormJS Logo" />
-            </div>
-
-            <div className="project-info">
-              <h3 className="project-title">Form Register</h3>
-              <p className="project-summary">
-                إنشاء نموذج تسجيل تفاعلي باستخدام JavaScript، يتيح للمستخدم
-                إدخال بياناته والتحقق من صحتها مع عرض رسائل تنبيه عند وجود أخطاء
-                في الإدخال.
-              </p>
-
-              <div className="project-tech">
-                <span>HTML</span>
-                <span>CSS</span>
-                <span>JavaScript</span>
-              </div>
-              <a
-                href="https://github.com/olaalshehri/register-form-js"
-                className="btn-github"
-                target="_blank"
-                rel="noreferrer"
-              >
-                GitHub
-              </a>
-            </div>
-          </div>
+          ))}
         </div>
+        
+        {activeProject !== null && (
+          <div
+            className="project-details-overlay"
+            onClick={() => setActiveProject(null)}
+          >
+            <div
+              className="project-details"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                className="project-close"
+                onClick={() => setActiveProject(null)}
+              >
+                ×
+              </button>
+
+              {projects
+                .filter((project) => project.id === activeProject)
+                .map((project) => (
+                  <div key={project.id}>
+                    <h3>{project.title}</h3>
+
+                    <p>{project.description}</p>
+
+                    <h4>المميزات</h4>
+                    <ul>
+                      {project.features.map((feature, index) => (
+                        <li key={index}>{feature}</li>
+                      ))}
+                    </ul>
+
+                    <h4>دوري في المشروع</h4>
+                    <p>{project.role}</p>
+
+                    <h4>التقنيات المستخدمة</h4>
+                    <div className="project-tech">
+                      {project.technologies.map((tech) => (
+                        <span key={tech}>{tech}</span>
+                      ))}
+                    </div>
+
+                    <h4>صور المشروع</h4>
+                    <div className="project-gallery">
+                      {project.gallery.map((image, index) => (
+                        <img
+                          key={index}
+                          src={image}
+                          alt={`${project.title} ${index + 1}`}
+                        />
+                      ))}
+                    </div>
+
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-project"
+                    >
+                      عرض المشروع على GitHub
+                    </a>
+                  </div>
+                ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

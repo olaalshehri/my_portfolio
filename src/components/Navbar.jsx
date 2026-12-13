@@ -16,9 +16,6 @@ function Navbar() {
           <a href="#contact">تواصل معي</a>
         </div>
 
-        <button className="language-btn" disabled>
-          EN (Coming Soon)
-        </button>
       </section>
     </>
   );
