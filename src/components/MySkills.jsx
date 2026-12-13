@@ -17,7 +17,7 @@ function MySkills() {
   return (
     <section id="skills" className="skills">
       <h2 className="section-title">التقنيات</h2>
-      <p className="skills-desc">
+      <p className="section-desc">
         التقنيات والأدوات التي أستخدمها لبناء مشاريعي.
       </p>
 

@@ -4,6 +4,8 @@ function AboutMe() {
     <>
     <section id="about" className="about-section" >
       <h1 className="section-title">نبذة عني</h1>
+
+      <div className="about-card">
       <p className="about-desc">
         خريجة تخصص تقنية البرمجة وتطوير الويب، شغوفة بمجال البرمجة وتطوير مواقع
         الويب، ولدي اهتمام ببناء وتطوير تطبيقات الويب باستخدام التقنيات الحديثة.
@@ -14,6 +16,7 @@ function AboutMe() {
         إلى مواصلة النمو في هذا المجال، والمشاركة في تنفيذ مشاريع رقمية وتحويل
         الأفكار إلى تطبيقات وحلول واقعية.
       </p>
+      </div>
       </section>
     </>
   );
