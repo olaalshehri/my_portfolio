@@ -23,6 +23,9 @@
 .navbar-links {
   display: flex;
   gap: 25px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .navbar-links a {
@@ -42,10 +45,13 @@
   }
 
   .navbar-links {
-    gap: 12px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
+  position: static;
+  transform: none;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
 
   .logo {
     font-size: 24px;
